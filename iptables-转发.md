@@ -12,8 +12,8 @@
 #### 2、转发
 
 ```
-iptables -t nat -A PREROUTING -p tcp --dport 20041 -j DNAT --to-destination 10.208.255.225:20041
-iptables -t nat -A POSTROUTING  -p tcp -d 10.208.255.225 --dport 20041  -j MASQUERADE
+iptables -t nat -A PREROUTING -p tcp --dport 23041 -j DNAT --to-destination 10.208.254.225:23041
+iptables -t nat -A POSTROUTING  -p tcp -d 10.208.254.225 --dport 23041  -j MASQUERADE
 service iptables save  # 是配置生效
 ```
 

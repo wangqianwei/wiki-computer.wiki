@@ -15,6 +15,6 @@ C:\Windows\System32\drivers\etc
 
 右键选择hosts文件，`属性、安全、编辑`，选择用户设置为可以写入
 
-快捷搜索(`win+q`) ,hostAdmin 
+快捷搜索(可以使用`win+q`组合键快速打开) ,搜索并打开 `hostAdmin App` 
 
 ##### 2、mac

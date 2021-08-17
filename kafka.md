@@ -1,4 +1,4 @@
-查看topic情况
+####  查看topic情况
 
 `bin/kafka-topics.sh --list --zookeeper localhost:2181`
 
@@ -7,10 +7,27 @@
 abc
 [root@1d77192bbf03 kafka_2.13-2.5.0]#
 ```
-
 ---
 
-查看kafka的消费情况
+####  接受消息
+
+`bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic abc --from-beginning`
+
+```
+ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic abc --from-beginning
+```
+---
+
+#### 发送消息
+
+`bin/kafka-console-producer.sh --broker-list localhost:9092 --topic abc`
+
+```
+bin/kafka-console-producer.sh --broker-list localhost:9092 --topic abc
+```
+---
+
+#### 查看kafka的消费情况
 
 `./bin/kafka-run-class.sh kafka.tools.ConsumerOffsetChecker --zookeeper 10.220.189.152:2181 --group elasticsearch  --topic abc_report`
 

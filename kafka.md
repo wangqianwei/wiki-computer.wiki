@@ -1,6 +1,18 @@
+查看topic情况
+
+`bin/kafka-topics.sh --list --zookeeper localhost:2181`
+
+```
+[root@1d77192bbf03 kafka_2.13-2.5.0]# bin/kafka-topics.sh --list --zookeeper localhost:2181
+abc
+[root@1d77192bbf03 kafka_2.13-2.5.0]#
+```
+
+---
+
 查看kafka的消费情况
 
-`./kafka-run-class.sh kafka.tools.ConsumerOffsetChecker --zookeeper 10.220.189.152:2181 --group elasticsearch  --topic abc_report`
+`./bin/kafka-run-class.sh kafka.tools.ConsumerOffsetChecker --zookeeper 10.220.189.152:2181 --group elasticsearch  --topic abc_report`
 
 ```
 [root@p59545v bin]# ./kafka-run-class.sh kafka.tools.ConsumerOffsetChecker --zookeeper 10.220.189.152:2181 --group elasticsearch  --topic abc_report

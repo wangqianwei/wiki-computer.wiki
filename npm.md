@@ -3,3 +3,7 @@
 ```
 npm config set legacy-peer-deps true
 ```
+
+```
+npm i -D typescript@4.0.5
+```

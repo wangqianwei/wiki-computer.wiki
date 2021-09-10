@@ -47,8 +47,8 @@
 ####  修改配置文件： /etc/systemd/logind.conf
 
 ```
- #HandleLidSwitch=suspend #将文件中的这一行修改为如下信息
- HandleLidSwitch=lock # lock/ignore都可以
+#HandleLidSwitch=suspend #将文件中的这一行修改为如下信息
+HandleLidSwitch=lock # lock/ignore都可以
 ```
 
 #### CentOS-重启服务

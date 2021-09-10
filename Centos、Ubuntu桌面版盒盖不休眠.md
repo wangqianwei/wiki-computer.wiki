@@ -2,7 +2,9 @@
 在实际工作中，我们可能需要锁屏、盒盖等操作后，电脑不休眠而是仍然处于后台运行状态。Linux操作系统可以通过改/etc/systemd/logind.conf，并重启systemd-logind服务即可。Window/MacOS操作系统可以修改电源配置，详情自行百科。
 
 
-#### 1、文件示例：/etc/systemd/logind.conf
+#### 1、文件示例
+
+`/etc/systemd/logind.conf`
 
 ```
 

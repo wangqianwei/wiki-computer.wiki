@@ -70,7 +70,7 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 &#x1F534;
 理论上 `vendor`、`product`以及`address`并不需要同时填写，只要有足够的信息确定某一个usb即可。
-但是有可能出现直通设配的`vender`、`product`相同情况，所以最好一次把`vendor`、`product`以及`address`都完善，避免不必要的问题。
+但是有可能出现直通设配的`vender`、`product`相同情况，所以最好一次把`vendor`、`product`以及`address`都完善，或者只完善`address`，避免不必要的问题。
 
 ###### 2.2.4 直通虚拟机
 
@@ -83,7 +83,44 @@ virsh detach-device demo ./usb.xml              # 卸载设配
  
 ###### 2.2.4 热插拔
 
+需要使用到[`udev`]()来实现，usb设配的动态添加和移除
+
 ```
+vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件
+```
+
+`90-usb.rules` 文件内容如下：
+
+```
+ACTION='add',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'    #添加事件
+ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' #移除事件 
+```
+
+`/tmp/usb.xml` 文件内容如下：
+
+```
+<hostdev mode='subsystem' type='usb' managed='yes'>
+    <source>
+        <address bus='busnum' device='devnum' /><!-- 总线和端口 -->
+    </source>
+</hostdev>
+```
+
+`/tmp/usb.sh` 文件内容如下：
+
+```
+#!/bin/bash
+action=$ACTION # 动作
+busnum=$BUSNUM # 总线
+devnum=$DEVNUM # 端口
+if [ -n $busnum ]; then
+    sed "s/busnum/${busnum}/g;s/devnum/${devnum}/g" usb.xml > /tmp/usb.xml
+    if [ $action == "add" ]; then
+        virsh attach-device demo /tmp/usb.xml --persistent  # 动态添加设配
+    elif [$action == "remove" ]; then
+        virsh detach-device demo /tmp/usb.xml               # 动态移除设配
+    fi
+fi
 ```
 
 参考：

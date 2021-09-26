@@ -76,6 +76,8 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 virsh attach-device demo ./usb.xml --persistent # 直通设配
 virsh detach-device demo ./usb.xml              # 卸载设配 
 ```
+<span style="color:red;"> NOTE：</span>
+如果后面跟随 `--persistent` 参数则表示永久连接，如果没有此参数则只连接到本次关闭虚拟机为止
 
 参考：
 

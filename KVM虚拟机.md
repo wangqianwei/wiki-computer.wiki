@@ -83,7 +83,7 @@ virsh detach-device demo ./usb.xml              # 卸载设配
  
 ###### 2.2.4 热插拔
 
-需要使用到[`udev`]()来实现，usb设配的动态添加和移除
+需要使用到[`udev`](https://github.com/wangqianwei/wiki-computer/wiki/Unix%E7%B3%BB%E7%BB%9F#1udev)来实现，usb设配的动态添加和移除
 
 ```
 vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件

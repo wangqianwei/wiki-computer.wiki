@@ -117,6 +117,7 @@ action=$ACTION # 动作
 busnum=$BUSNUM # 总线
 devnum=$DEVNUM # 端口
 if [ -n $busnum ]; then
+    devnum=$(echo -e $devnum | sed -r 's/0*([0-9])/\1/')    # 去掉字符串前面的所有0字符
     sed "s/busnum/${busnum}/g;s/devnum/${devnum}/g" usb.xml > /tmp/usb.xml
     if [ $action == "add" ]; then
         virsh attach-device demo /tmp/usb.xml --persistent  # 动态添加设配

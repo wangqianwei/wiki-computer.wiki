@@ -1,4 +1,11 @@
-#### udev
+#### 1、udev
+
+udevadm 是udev的管理工具
+
+udevadm test -a add 驱动设配的路径 #测试udev事件
+
+udevadm monitor                   # 实时监控设备的情况
+
 参考
 - [http://blog.levi-g.info/writing-udev-rules.html](http://blog.levi-g.info/writing-udev-rules.html)
 

@@ -83,20 +83,23 @@ virsh detach-device demo ./usb.xml              # 卸载设配
  
 ###### 2.2.4 热插拔
 
-需要使用到[`udev`](https://github.com/wangqianwei/wiki-computer/wiki/Unix%E7%B3%BB%E7%BB%9F#1udev)来实现，usb设配的动态添加和移除
+使用到[`udev`](https://github.com/wangqianwei/wiki-computer/wiki/Unix%E7%B3%BB%E7%BB%9F#1udev)来实现，`usb`设配自动直通虚拟机。
+
+&#x1F534;
+实现的效果：当`usb`设备插入时自动执行`virsh attach-device`把设备直通到虚拟机，当`usb`设备拔出时自动执行`virsh detach-device`把直通设备从虚拟机中移除。
+
+- a、规则文件编辑：
 
 ```
-vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件
+vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件【文件名任意】
 ```
-
-`90-usb.rules` 文件内容如下：
-
+- b、`90-usb.rules` 文件内容如下：
 ```
 ACTION='add',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'    #添加事件
 ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' #移除事件 
 ```
 
-`/tmp/usb.xml` 文件内容如下：
+- c、`/tmp/usb.xml` 文件内容如下：
 
 ```
 <hostdev mode='subsystem' type='usb' managed='yes'>
@@ -106,7 +109,7 @@ ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' #移除事件
 </hostdev>
 ```
 
-`/tmp/usb.sh` 文件内容如下：
+- d、`/tmp/usb.sh` 文件内容如下：
 
 ```
 #!/bin/bash

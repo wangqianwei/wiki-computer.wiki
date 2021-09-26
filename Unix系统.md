@@ -8,5 +8,6 @@ udevadm monitor                   # 实时监控设备的情况
 
 参考
 - [http://blog.levi-g.info/writing-udev-rules.html](http://blog.levi-g.info/writing-udev-rules.html)
+- [https://www.sites.google.com/site/itmyshare/system-admin-tips-and-tools/udevadm---useage-examples](https://www.sites.google.com/site/itmyshare/system-admin-tips-and-tools/udevadm---useage-examples)
 
 ----

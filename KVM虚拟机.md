@@ -1,8 +1,10 @@
-#### 1、搭建
+#### 1、环境搭建
+
+---
 
 #### 2、usb直通
 
----
+虚拟机中使用对接的usb设备
 
 ##### 2.1 pci直通
 
@@ -66,7 +68,7 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 </hostdev>
 ```
 
-<span style="color:red;"> NOTE：</span>
+&#x1F534;
 理论上 `vendor`、`product`以及`address`并不需要同时填写，只要有足够的信息确定某一个usb即可。
 但是有可能出现直通设配的`vender`、`product`相同情况，所以最好一次把`vendor`、`product`以及`address`都完善，避免不必要的问题。
 
@@ -76,8 +78,13 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 virsh attach-device demo ./usb.xml --persistent # 直通设配
 virsh detach-device demo ./usb.xml              # 卸载设配 
 ```
-<span style="color:red;"> NOTE：</span>
+&#x1F534;
 如果后面跟随 `--persistent` 参数则表示永久连接，如果没有此参数则只连接到本次关闭虚拟机为止
+ 
+###### 2.2.4 热插拔
+
+```
+```
 
 参考：
 

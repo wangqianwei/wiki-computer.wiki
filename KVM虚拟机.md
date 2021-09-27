@@ -156,8 +156,8 @@ ACTION='bind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'   # 绑定事件
 ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件 
 ```
 
-- c、`/tmp/usb.xml` 文件内容如下：
-
+- c、`/tmp/usb.xml`、`/tmp/unusb.xml` 文件内容如下：
+`/tmp/usb.xml` 直通`bind`时使用的模板
 ```
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
@@ -167,7 +167,7 @@ ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件
     </source>
 </hostdev>
 ```
-`/tmp/unusb.xml`
+`/tmp/unusb.xml`  直通`unbind`时使用的模板
 ```
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
@@ -201,7 +201,7 @@ fi
 
 参考：
 
-- [https://qkxu.github.io/2020/01/05/USB%E8%AE%BE%E5%A4%87%E7%9B%B4%E9%80%9A.html](https://qkxu.github.io/2020/01/05/USB%E8%AE%BE%E5%A4%87%E7%9B%B4%E9%80%9A.html)
+- [USB设备直通](https://qkxu.github.io/2020/01/05/USB%E8%AE%BE%E5%A4%87%E7%9B%B4%E9%80%9A.html)
 - [ubuntu 安装](https://phoenixnap.com/kb/ubuntu-install-kvm)
 - [Centos 安装](https://www.jianshu.com/p/b2d1620e0bac)
 ---

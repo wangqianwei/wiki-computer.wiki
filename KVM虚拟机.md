@@ -47,7 +47,8 @@ qemu-kvm:        # 主要包含KVM内核模块和基于KVM重构后的QEMU模拟
 libvirt:         # 提供Hypervisor和虚拟机管理的API. 
 libvirt-client:  # KVM客户端命令行管理工具virsh, 负责虚拟机的启动、停止和管理等.
 libvirt-daemon:  # libvirtd守护进, 作为客户端管理工具跟Hypervisor和虚拟机之间的桥梁.
-libvirt-daemon-driver-xxx: # 从名字来看属于libvirtd服务的驱动文件, 作为libvirtd服务跟Hypervisor不同对象(如qemu模拟器、网络、存储等)间的接口.
+libvirt-daemon-driver-xxx: # 从名字来看属于libvirtd服务的驱动文件, 
+                           # 作为libvirtd服务跟Hypervisor不同对象(如qemu模拟器、网络、存储等)间的接口.
 bridge-utils: # 网桥管理工具包, 负责桥接网络的创建、配置和管理等工作.
 virt-install: # 创建和克隆虚拟机的命令行工具包.
 virt-manager: # 图形界面的KVM管理工具.

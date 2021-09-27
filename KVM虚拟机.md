@@ -94,13 +94,27 @@ virsh detach-device demo ./usb.xml              # 卸载设配
 vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件【文件名任意】
 ```
 - b、`90-usb.rules` 文件内容如下：
+&#x1F534;
+`add`可能还没有生成相应的usb映射端口，可能导致绑定不上的情况，所以优先使用`bind`，`remove`和`unbind`有一些环境变量参数获取不到，需要根据实际情况调试。
 ```
-ACTION='add',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'    #添加事件
-ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' #移除事件 
+# ACTION='add',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'    # 添加事件 
+# ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 移除事件 
+ACTION='bind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'   # 绑定事件
+ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件 
 ```
 
 - c、`/tmp/usb.xml` 文件内容如下：
 
+```
+<hostdev mode='subsystem' type='usb' managed='yes'>
+    <source>
+        <vendor id='0xvendorid'/><!-- 开发商 -->
+        <product id='0xproductid'/><!-- 型号ID -->
+        <address bus='busnum' device='devnum' /><!-- 总线和端口 -->
+    </source>
+</hostdev>
+```
+`/tmp/unusb.xml`
 ```
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
@@ -116,13 +130,18 @@ ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' #移除事件
 action=$ACTION # 动作
 busnum=$BUSNUM # 总线
 devnum=$DEVNUM # 端口
-if [ -n $busnum ]; then
+vendor=$ID_VENDOR # 开发商
+vendorid=$ID_VENDOR_ID # 开发商ID
+productid=$ID_MODEL_ID # 产品型号ID
+echo $vendor $action $vendorid $productid $busnum $devnum >> /tmp/usb.log
+if [ ${#busnum} != 0 ]; then
     devnum=$(echo -e $devnum | sed -r 's/0*//')             # 去掉字符串前面的所有0字符
-    sed "s/busnum/${busnum}/g;s/devnum/${devnum}/g" usb.xml > /tmp/usb.xml
-    if [ $action == "add" ]; then
-        virsh attach-device demo /tmp/usb.xml --persistent  # 动态添加设配
-    elif [$action == "remove" ]; then
-        virsh detach-device demo /tmp/usb.xml               # 动态移除设配
+    if [ $action == "bind" ]&&[ $vendor == 'Huiwei' ]; then
+        sed "s/productid/${productid}/g;s/vendorid/${vendorid}/g;s/busnum/${busnum}/g;s/devnum/${devnum}/g" usb.xml > /tmp/usb.xml
+        virsh attach-device demo /tmp/usb.xml --persistent >> /tmp/usb.log 2>&1  # 动态添加设配
+    elif [ $action == "unbind" ]; then
+        sed "s/busnum/${busnum}/g;s/devnum/${devnum}/g" unusb.xml > /tmp/usb.xml
+        virsh detach-device demo /tmp/usb.xml >> /tmp/usb.log 2>&1               # 动态移除设配
     fi
 fi
 ```

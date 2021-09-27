@@ -193,7 +193,7 @@ if [ ${#busnum} != 0 ]; then
     devnum=$(echo -e $devnum | sed -r 's/0*//')             # 去掉字符串前面的所有0字符
     if [ $action == "bind" ]&&[ $vendor == 'Huiwei' ]; then
         sed "s/productid/${productid}/g;s/vendorid/${vendorid}/g;s/busnum/${busnum}/g;s/devnum/${devnum}/g" usb.xml > /tmp/usb.xml
-        virsh attach-device demo /tmp/usb.xml --persistent >> /tmp/usb.log 2>&1  # 动态添加设配
+        virsh attach-device demo /tmp/usb.xml  >> /tmp/usb.log 2>&1  # 动态添加设配
     elif [ $action == "unbind" ]; then
         sed "s/busnum/${busnum}/g;s/devnum/${devnum}/g" unusb.xml > /tmp/usb.xml
         virsh detach-device demo /tmp/usb.xml >> /tmp/usb.log 2>&1               # 动态移除设配

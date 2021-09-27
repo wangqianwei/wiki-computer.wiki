@@ -157,6 +157,7 @@ ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件
 ```
 
 - c、`/tmp/usb.xml`、`/tmp/unusb.xml` 文件内容如下：
+
 `/tmp/usb.xml` 直通`bind`时使用的模板
 ```
 <hostdev mode='subsystem' type='usb' managed='yes'>

@@ -94,6 +94,7 @@ virsh detach-device demo ./usb.xml              # 卸载设配
 vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件【文件名任意】
 ```
 - b、`90-usb.rules` 文件内容如下：
+
 &#x1F534;
 `add`可能还没有生成相应的usb映射端口，可能导致绑定不上的情况，所以优先使用`bind`，`remove`和`unbind`有一些环境变量参数获取不到，需要根据实际情况调试。
 ```

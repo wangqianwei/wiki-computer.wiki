@@ -12,3 +12,8 @@ udevadm monitor                   # 实时监控设备的情况
 - [https://wiki.archlinux.org/title/udev](https://wiki.archlinux.org/title/udev)
 
 ----
+
+#### shell
+
+. source
+[https://www.cnblogs.com/mxp-neu/articles/8143620.html](https://www.cnblogs.com/mxp-neu/articles/8143620.html)

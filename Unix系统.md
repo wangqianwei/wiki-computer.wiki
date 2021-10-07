@@ -15,5 +15,26 @@ udevadm monitor                   # 实时监控设备的情况
 
 #### shell
 
-. source
+$(command) 
+
+可以将执行结果作为输入参数
+
+---
+
+eval 
+
+1、先执行替换命令，并执行命令
+2、在执行响应的命令
+
+---
+
+source/.
+
+- source 命令是 bash shell 的内置命令，从 C Shell 而来。
+- source 命令的另一种写法是点符号，用法和 source 相同，从Bourne Shell而来。
+- source 命令可以强行让一个脚本去立即影响当前的环境。
+- source 命令会强制执行脚本中的全部命令,而忽略文件的权限。
+- source 命令通常用于重新执行刚修改的初始化文件，如 .bash_profile 和 .profile 等等。
+- source 命令可以影响执行脚本的父shell的环境，而 export 则只能影响其子shell的环境。
+
 [https://www.cnblogs.com/mxp-neu/articles/8143620.html](https://www.cnblogs.com/mxp-neu/articles/8143620.html)

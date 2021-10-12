@@ -200,6 +200,39 @@ if [ ${#busnum} != 0 ]; then
     fi
 fi
 ```
+- e、`/home/www/power`
+
+```
+#!/bin/bash
+lsusb | grep "debug" | while read line
+do
+  echo $(date) $line >> /var/log/power.log
+  eval `echo $line | awk '{ printf("Bus=%s;Prot=%s;DP=%s",$2,$4,$6) }'`
+  echo $(date) ${Bus} ${Prot} ${DP} >> /var/log/power.log
+  ACTION=add # 动作
+  BUSNUM=${Bus} # 总线
+  DEVNUM=${Prot:0:3} # 端口
+  ID_VENDOR=Huawei # 开发商
+  ID_VENDOR_ID=${DP:0:4} # 开发商ID
+  ID_MODEL_ID=${DP:5} # 产品型号ID
+  . /home/www/usb.sh
+  echo $(date) $ACTION $BUSNUM $DEVNUM $ID_VENDOR $ID_VENDOR_ID $ID_MODEL_ID >> /var/log/power.log
+done
+```
+
+- f、`/etc/systemd/system/power.service` 并设置为自启动 `systemctl enable power.service`
+
+```
+[Unit]
+Description=开机自启动sub直通
+After=libvirtd.service
+
+[Service]
+ExecStart=/home/www/power
+
+[Install]
+WantedBy=multi-user.target
+```
 
 参考：
 

@@ -28,7 +28,7 @@ $(command)
 
 ---
 
-#### sh exec source
+#### 2、sh exec source
 
 sh
 产生一个新的shell进程来执行脚本，执行完毕回到当前进程
@@ -132,7 +132,7 @@ NOTE：
 [https://www.cnblogs.com/mxp-neu/articles/8143620.html](https://www.cnblogs.com/mxp-neu/articles/8143620.html)
 
 ---
-#### systemd service 
+#### 3、systemd service 
 文件示例（demo.service）：
 
 ```

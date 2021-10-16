@@ -13,18 +13,44 @@ udevadm monitor                   # 实时监控设备的情况
 
 ----
 
-#### shell
+#### 2、shell
 
-$(command) 
+$(command) 等效于 `command`
 
 可以将执行结果作为输入参数
-
+```
+#!/bin/bash
+# a.sh 示例文件
+echo "date:"`date +"%Y-%m-%d %H:%M:%S"`
+echo "date:$(date +"%Y-%m-%d %H:%M:%S")"
+```
+示例
+```
+[root@1a9aa29ac6ee tmp]# sh a.sh
+date:2021-10-16 09:06:50
+date:2021-10-16 09:06:50
+[root@1a9aa29ac6ee tmp]# 
+```
 ---
 
-#### eval 
+eval 
 
 1、先执行替换命令，并执行命令
 2、在执行响应的命令
+
+```
+#!/bin/bash
+# a.sh 示例文件
+msg="Hello World"
+command="echo $msg"
+eval $command # 等效于 echo $msg，实际输出的是Hello World
+```
+示例：
+```
+[root@1a9aa29ac6ee tmp]# sh a.sh
+Hello World                      # eval $command 等效于 echo $msg
+[root@1a9aa29ac6ee tmp]#
+```
 
 ---
 

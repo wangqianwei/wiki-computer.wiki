@@ -28,7 +28,61 @@ $(command)
 
 ---
 
-#### source/.
+#### sh exec source
+
+sh
+产生一个新的shell进程来执行脚本，执行完毕回到当前进程
+
+执行示例：
+
+```
+sh a.sh 或者 ./a.sh # 这两种执行方式等效
+``` 
+示例：
+
+```
+#!/bin/bash
+# a.sh 示例文件
+echo -e "Hello World!"
+```
+
+```
+[root@1a9aa29ac6ee tmp]# sh a.sh
+Hello World!                     # 
+[root@1a9aa29ac6ee tmp]#
+```
+```
+[root@1a9aa29ac6ee tmp]# ./a.sh
+Hello World!                     # 
+[root@1a9aa29ac6ee tmp]#
+```
+---
+
+exec
+
+在当前进程中执行，执行完毕退出当前进程
+
+执行示例：
+
+```
+exec a.sh
+```
+示例：
+
+```
+#!/bin/bash
+# a.sh 示例文件
+exec echo -e "Hello World!"
+exec echo -e "End"
+```
+```
+[root@1a9aa29ac6ee tmp]# sh a.sh
+Hello World!                     # End 信息没有输出，因为exec执行完退出了当前进程
+[root@1a9aa29ac6ee tmp]#
+```
+
+---
+source 或者 . 
 
 - source 命令是 bash shell 的内置命令，从 C Shell 而来。
 - source 命令的另一种写法是点符号，用法和 source 相同，从Bourne Shell而来。
@@ -37,10 +91,47 @@ $(command)
 - source 命令通常用于重新执行刚修改的初始化文件，如 .bash_profile 和 .profile 等等。
 - source 命令可以影响执行脚本的父shell的环境，而 export 则只能影响其子shell的环境。
 
+在当前进程中执行，执行完毕回到当前进程
+
+执行示例：
+
+```
+source a.sh 或者 . a.sh 
+```
+示例：
+```
+#!/bin/bash
+# a.sh 示例文件
+msg="source example"
+echo a.sh: ${msg}
+```
+
+```
+#!/bin/bash
+# b.sh 示例文件
+echo b.sh: ${msg}
+```
+```
+#!/bin/bash
+# main.sh 示例文件
+source ./a.sh
+source ./b.sh
+```
+```
+[root@1a9aa29ac6ee tmp]# sh main.sh
+a.sh: source example                  # a.sh文件定义了变量msg 
+b.sh: source example                  # b.sh文件中直接使用了a.sh文件中定义的变量msg
+[root@1a9aa29ac6ee tmp]#
+```
+---
+
+NOTE：
+如果脚本都是在一个进程中来执行，那么各个脚本中设置的变量（环境变量，自定义变量），在当前进程中都是有效的并且可以相互调用
+
 - 参考 
 [https://www.cnblogs.com/mxp-neu/articles/8143620.html](https://www.cnblogs.com/mxp-neu/articles/8143620.html)
 
---
+---
 #### systemd service 
 文件示例（demo.service）：
 

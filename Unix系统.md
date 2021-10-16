@@ -15,7 +15,7 @@ udevadm monitor                   # 实时监控设备的情况
 
 #### 2、shell
 
-$(command) 等效于 `command`
+$(command) 等效于 \`command\`
 
 可以将执行结果作为输入参数
 ```
@@ -54,7 +54,7 @@ Hello World                      # eval $command 等效于 echo $msg
 
 ---
 
-#### 2、sh exec source
+#### 3、sh exec source
 
 sh
 产生一个新的shell进程来执行脚本，执行完毕回到当前进程
@@ -158,7 +158,7 @@ NOTE：
 [https://www.cnblogs.com/mxp-neu/articles/8143620.html](https://www.cnblogs.com/mxp-neu/articles/8143620.html)
 
 ---
-#### 3、systemd service 
+#### 4、systemd service 
 文件示例（demo.service）：
 
 ```

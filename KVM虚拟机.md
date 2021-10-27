@@ -13,7 +13,7 @@ systemctl enable libvirtd # 开机自启动
 ```
 ##### 1.3 相关
 相关命令参数
-```
+```bash
 virsh list                     # 查看在运行的虚拟机
 virsh list --all               # 查看所有虚拟机
 virsh console demo             # 查看所有虚拟机
@@ -29,7 +29,7 @@ virsh autostart demo           # 随物理机启动而启动（开机启动）
 virsh autostart --disable demo # 取消标记为自动开始（取消开机启动）
 ```
 相关工具
-```
+```bash
 libvirt-client   # libvirt的客户端,最重要的功能之一就是在宿主机关机时可以通知虚拟机也关机  
 gpxe-roms-qemu   # 虚拟机 iPXE 的启动固件,支持虚拟机从网络启动
 libvirt-python   # libvirt 为 python 提供的 API

@@ -24,3 +24,27 @@ require
 - require_once 如果文件中的代码已经被包括了,则不会再次包括
 
 ---
+
+#### 3、post请求内容如何读取
+
+```php
+<?php
+
+function detectRequestBody() {
+    $rawInput = fopen('php://input', 'r');
+    $tempStream = fopen('php://temp', 'r+');
+    stream_copy_to_stream($rawInput, $tempStream);
+    rewind($tempStream);
+
+    return $tempStream;
+}
+```
+
+---
+
+#### 4、sql注入
+
+```
+```
+---
+

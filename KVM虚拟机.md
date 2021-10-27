@@ -87,7 +87,7 @@ Bus 002 Device 070: ID 18d1:4ee7 Google Inc.
                           productId 
 ```
 示例
-```
+```bash
 www@www-M219FN-2C:/$ lsusb 
 Bus 001 Device 002: ID 8087:07e6 Intel Corp. 
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
@@ -111,7 +111,7 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 ###### 2.2.3 编写`usb.xml`
 
-```
+```xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
         <vendor id='0x152d' /><!-- 厂商ID -->
@@ -127,7 +127,7 @@ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 ###### 2.2.4 直通虚拟机
 
-```
+```bash
 virsh attach-device demo ./usb.xml --persistent # 直通设配
 virsh detach-device demo ./usb.xml              # 卸载设配 
 ```
@@ -143,14 +143,14 @@ virsh detach-device demo ./usb.xml              # 卸载设配
 
 - a、规则文件编辑：
 
-```
+```bash
 vim /etc/udev/rules.d/90-usb.rules # 在指定位置新建一个文件【文件名任意】
 ```
 - b、`90-usb.rules` 文件内容如下：
 
 &#x1F534;
 `add`可能还没有生成相应的usb映射端口，可能导致绑定不上的情况，所以优先使用`bind`，`remove`和`unbind`有一些环境变量参数获取不到，需要根据实际情况调试。
-```
+```shell
 # ACTION='add',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'    # 添加事件 
 # ACTION='remove',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 移除事件 
 ACTION='bind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh'   # 绑定事件
@@ -160,7 +160,7 @@ ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件
 - c、`/tmp/usb.xml`、`/tmp/unusb.xml` 文件内容如下：
 
 `/tmp/usb.xml` 直通`bind`时使用的模板
-```
+```xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
         <vendor id='0xvendorid'/><!-- 开发商 -->
@@ -170,7 +170,7 @@ ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件
 </hostdev>
 ```
 `/tmp/unusb.xml`  直通`unbind`时使用的模板
-```
+```xml
 <hostdev mode='subsystem' type='usb' managed='yes'>
     <source>
         <address bus='busnum' device='devnum' /><!-- 总线和端口 -->
@@ -180,7 +180,7 @@ ACTION='unbind',SUBSYSTEM='usb',RUN+='/tmp/usb.sh' # 解除绑定事件
 
 - d、`/tmp/usb.sh` 文件内容如下：
 
-```
+```shell
 #!/bin/bash
 action=$ACTION # 动作
 busnum=$BUSNUM # 总线
@@ -202,7 +202,7 @@ fi
 ```
 - e、`/home/www/power`
 
-```
+```shell
 #!/bin/bash
 lsusb | grep "debug" | while read line
 do
@@ -222,7 +222,7 @@ done
 
 - f、`/etc/systemd/system/power.service` 并设置为自启动 `systemctl enable power.service`
 
-```
+```shell
 [Unit]
 Description=开机自启动sub直通
 After=libvirtd.service

@@ -1,12 +1,12 @@
 #### 1、环境搭建
 ##### 1.1 Centos 安装
-```
+```shell
 yum -y install qemu-kvm libvirt virt-install bridge-utils # 安装程序
 systemctl start libvirtd  # 启动
 systemctl enable libvirtd # 开机自启动
 ```
 ##### 1.2 Ubuntu 安装
-```
+```shell
 apt install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils # 安装程序
 systemctl start libvirtd  # 启动
 systemctl enable libvirtd # 开机自启动

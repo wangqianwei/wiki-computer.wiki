@@ -66,7 +66,7 @@ virt-manager: # 图形界面的KVM管理工具.
 ##### 2.2 追加直通
 ###### 2.2.1 添加`usb`直通配置
 
-```
+```xml
 <controller type='usb' index='0' model='nec-xhci'>
   <alias name='usb'/>
 </controller>

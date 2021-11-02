@@ -18,3 +18,8 @@ sudo spctl --master-disable
 > NOTE: 只有软件第一次运行，需要得到允许。所以建议软件运行一次后，就把权限改回`App Store`和被认可的开发者。
 
 ---
+####  2、聚焦搜索失效
+
+[https://laowangblog.com/mac-spotlight-search-cannot-find-apps-solutions.html](https://laowangblog.com/mac-spotlight-search-cannot-find-apps-solutions.html)
+
+---

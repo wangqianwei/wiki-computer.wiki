@@ -232,7 +232,7 @@ WantedBy=
 - [https://blog.csdn.net/study_in/article/details/107753172](https://blog.csdn.net/study_in/article/details/107753172)
 --
 
-5、IO多路复用
+#### 5、IO多路复用
 
 同步:只有一条任务线必须顺序执行
 异步:有两条以上的任务线并行,相互间有关联,但不影响各自的执行
@@ -242,4 +242,5 @@ WantedBy=
 非阻塞:不需要等待()
 
 [https://www.cnblogs.com/yanguhung/p/10145755.html](https://www.cnblogs.com/yanguhung/p/10145755.html)
+
 ---

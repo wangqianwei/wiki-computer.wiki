@@ -231,3 +231,15 @@ WantedBy=
 - [https://www.freedesktop.org/software/systemd/man/systemd.unit.html](https://www.freedesktop.org/software/systemd/man/systemd.unit.html)
 - [https://blog.csdn.net/study_in/article/details/107753172](https://blog.csdn.net/study_in/article/details/107753172)
 --
+
+5、IO多路复用
+
+同步:只有一条任务线必须顺序执行
+异步:有两条以上的任务线并行,相互间有关联,但不影响各自的执行
+
+
+阻塞:需要等待(需要等待一个任务完整的执行完毕,这个过程中不能有其他的操作)
+非阻塞:不需要等待()
+
+[https://www.cnblogs.com/yanguhung/p/10145755.html](https://www.cnblogs.com/yanguhung/p/10145755.html)
+---
